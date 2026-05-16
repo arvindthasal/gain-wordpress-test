@@ -8,6 +8,17 @@
                 <h2>{{ fields.subtitle }}</h2>
             {% endif %}
             {{ fields.content | raw }}
+
+            {% if fields.cta_button %}
+                <a
+                    href="{{ fields.cta_button.url }}"
+                    class="content-with-image__cta"
+                    target="{{ fields.cta_button.target ?: '_self' }}"
+                >
+                    {{ fields.cta_button.title }}
+                </a>
+            {% endif %}
+
         </div>
         <div class="content-with-image__image">
             {% set imgSize = 'half-image' %}
