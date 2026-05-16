@@ -19,8 +19,8 @@ class ContentWithImage extends Block implements BlockInterface
     public function __construct()
     {
         parent::__construct();
-        add_action('acf/init', 'registerBlock');
-        add_action('acf/init', 'registerFieldGroup');
+        add_action('acf/init', [$this, 'registerBlock']);
+        add_action('acf/init', [$this, 'registerFieldGroup']);
     }
 
     /**
@@ -42,7 +42,7 @@ class ContentWithImage extends Block implements BlockInterface
      *
      * @param $block
      */
-    public static function renderBlck($block): void
+    public static function renderBlock($block): void
     {
         $vars['block'] = $block;
         $vars['fields'] = get_fields();
@@ -75,7 +75,8 @@ class ContentWithImage extends Block implements BlockInterface
                 $fields->text($prefix . __FUNCTION__, 'Title'),
                 $fields->text($prefix . __FUNCTION__, 'Subtitle'),
                 $fields->wysiwyg($prefix . __FUNCTION__, 'Content'),
-                $fields->image($prefix . __FUNCTION__, 'Image')
+                $fields->image($prefix . __FUNCTION__,'Image'),
+                $fields->link('cta_button', 'CTA Button'),
             ],
             'location' => [
                 [
